@@ -1,0 +1,28 @@
+{
+  "name": "first-jenkins-job",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "tests:headless": "npx playwright test",
+    "tests:headed": "npx playwright test --headed",
+    "test:specific:headless": "npx playwright test --grep fileName.spec.js",
+    "test:specific:headed": "npx playwright test --headed --grep fixtures.spec.js",
+    "test:tag:headless": "npx playwright test --grep @wip",
+    "test:tag:headed": "npx playwright test --headed --grep @custom-fixture",
+    "test-smoke": "npx playwright test --grep @smoke",
+    "report": "npx playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "@faker-js/faker": "^10.3.0",
+    "allure-commandline": "^2.36.0",
+    "allure-playwright": "^3.4.5",
+    "dotenv": "^17.2.4"
+  }
+}
