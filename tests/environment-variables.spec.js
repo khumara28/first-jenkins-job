@@ -6,7 +6,7 @@ test('@env-test Testing variables', async ({page}) =>{
     console.log(`Username is ${process.env.PRACTICE_USERNAME} and password is ${process.env.PRACTICE_PASSWORD}`);  
 }); 
 
-test('Bypass authentication by Base64 format', async ({ page }) => {
+test('Bypass authentication by encoding the credentials in base64 format', async ({ page }) => {
     let encodedCredentials = Buffer.from(`${process.env.PRACTICE_USERNAME}:${process.env.PRACTICE_PASSWORD}`).toString("base64");
     //need an extra https:
     await page.setExtraHTTPHeaders({'Authorization': `Basic ${encodedCredentials}`});
